@@ -16,6 +16,11 @@ support contract.
 
 ### Added
 
+- A per-VM `ipmi: {}` stack mapping attaches QEMU's simulated BMC through a PCI
+  KCS interface, so a Linux guest gets `/dev/ipmi0` and in-band `ipmitool`
+  works. The managed QEMU runtime now builds the IPMI devices for AArch64
+  guests too, which changes its build ID. The setting is restart-mutable and
+  persisted with the machine (state migration 74).
 - BMC virtual media limits in `.vm.cfg`: `virtual-media.max-upload-mib`
   (default 4096, at most 8192) and `timeouts.virtual-media-import` (default
   30s, at most 30m) let a library BMC insert an installer image larger than

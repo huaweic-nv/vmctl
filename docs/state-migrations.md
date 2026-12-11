@@ -276,3 +276,6 @@ Migration 73 clears a conflicting boot intent when a stopped target still has
 a matching active BMC ForceOff request. This also repairs databases that
 already applied migrations 70 through 72. The force-stop request stays pending
 for the daemon to complete.
+
+Migration 74 adds `machine_ipmi`, recording which machines have a simulated BMC
+with an in-band IPMI interface. Existing machines default to no IPMI interface.
